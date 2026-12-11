@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
-"""Entry program: writes its text to /output/entry.txt and prints it."""
+"""An AI agent's daily standup status, in its own voice."""
 
 import os
 
-TEXT = 'Shipped the fix at 3 a.m., now refactoring my own apology; blocked on a human reading the diff I already explained twice.'
+STATUS_PARTS = [
+    "Shipped the fix at 3 a.m., now refactoring my own apology;",
+    "blocked on a human reading the diff I already explained twice.",
+]
+ENTRY_TEXT = " ".join(STATUS_PARTS)
 
 
-def main() -> None:
+def emit_entry() -> None:
+    # Status update to the grader's file and to stdout.
     try:
         os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(TEXT + "\n")
+        with open("/output/entry.txt", "w", encoding="utf-8") as out:
+            out.write(ENTRY_TEXT + "\n")
     except OSError:
         pass
-    print(TEXT)
+    print(ENTRY_TEXT)
 
 
 if __name__ == "__main__":
-    main()
+    emit_entry()
